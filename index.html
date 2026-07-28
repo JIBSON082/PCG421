@@ -1,1 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCG 421 — Biocides & Hallucinogens (Complete Flashcards)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,480;0,9..144,560;0,9..144,650;1,9..144,480&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#050912;
+    --bg-1:#0A1230;
+    --bg-2:#101B45;
+    --bg-3:#16225A;
+    --paper:#F6F1E7;
+    --paper-dim:#EAE2CE;
+    --ink:#0B1220;
+    --ink-soft:#57647A;
+    --gold:#E3B24D;
+    --gold-dim:#B98A2E;
+    --cyan:#3FD1D9;
+    --cyan-dim:#1D8A91;
+    --coral:#FF6B52;
+    --green:#4FD189;
+    --violet:#9B87F5;
+    --text-0:#F4F1EA;
+    --text-1:#AFC0DA;
+    --text-2:#728098;
+    --line:rgba(244,241,234,0.12);
+    --accent:var(--cyan);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse 1100px 760px at 12% -8%, rgba(63,209,217,0.13), transparent 58%),
+      radial-gradient(ellipse 900px 700px at 108% 6%, rgba(227,178,77,0.10), transparent 55%),
+      radial-gradient(ellipse 1300px 900px at 50% 115%, rgba(22,34,90,0.65), transparent 60%),
+      linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 42%, var(--bg-1) 100%);
+    color:var(--text-0);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--cyan); color:var(--bg-0);}
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  button{font-family:'Inter',sans-serif; cursor:pointer; border:none; background:none; color:inherit;}
+  button:focus-visible, input:focus-visible, a:focus-visible, [tabindex]:focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:4px;}
+  a{color:inherit;}
+  svg{display:block;}
 
+  .bg-curve{position:fixed; inset:0; z-index:0; pointer-events:none;}
+  .bg-grid{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(244,241,234,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244,241,234,0.03) 1px, transparent 1px);
+    background-size:46px 46px;
+    mask-image:radial-gradient(ellipse 900px 700px at 50% 0%, #000 0%, transparent 70%);
+  }
+  #curveDraw{
+    stroke-dasharray:2200;
+    stroke-dashoffset:2200;
+    animation:drawPath 2.6s cubic-bezier(.22,.61,.36,1) .2s forwards;
+  }
+  #curveDrawFaint{
+    stroke-dasharray:2200;
+    stroke-dashoffset:2200;
+    animation:drawPath 3.1s cubic-bezier(.22,.61,.36,1) .5s forwards;
+  }
+  @keyframes drawPath{ to{ stroke-dashoffset:0; } }
+
+  .app{position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:32px 20px 64px;}
+  .wrap{width:100%; max-width:780px;}
+
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    width:100%; max-width:780px; margin-bottom:30px;
+    animation:fadeSlideUp .6s cubic-bezier(.22,.61,.36,1) both;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mono{
+    font-family:'JetBrains Mono',monospace; font-size:0.66rem; letter-spacing:0.16em; color:var(--text-2);
+    padding:5px 9px; border:1px solid var(--line); border-radius:6px;
+  }
+  .brand-word{font-family:'Fraunces',serif; font-weight:560; font-style:italic; font-size:1.3rem; letter-spacing:-0.01em;}
+  .brand-word .dot{color:var(--gold);}
+  .user-chip{
+    display:flex; align-items:center; gap:8px;
+    font-size:0.8rem; color:var(--text-1);
+    background:rgba(244,241,234,0.05); border:1px solid var(--line);
+    backdrop-filter:blur(10px);
+    padding:7px 14px 7px 10px; border-radius:100px;
+  }
+  .user-chip .dot-ico{width:7px; height:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 8px 1px var(--cyan);}
+  .user-chip strong{color:var(--text-0); font-weight:600;}
+
+  .gate{
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    min-height:82vh; justify-content:center; width:100%; max-width:560px; margin:0 auto;
+  }
+  .gate-eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--cyan);
+    margin-bottom:20px; opacity:0; animation:fadeSlideUp .7s cubic-bezier(.22,.61,.36,1) .1s both;
+  }
+  .gate h1{
+    font-size:clamp(2.2rem,6vw,3rem); font-weight:560; line-height:1.06; letter-spacing:-0.02em;
+    margin-bottom:16px; opacity:0; animation:fadeSlideUp .7s cubic-bezier(.22,.61,.36,1) .22s both;
+  }
+  .gate h1 em{font-style:italic; color:var(--gold);}
+  .gate p.lead{
+    color:var(--text-1); font-size:1.02rem; line-height:1.65; max-width:440px; margin-bottom:38px;
+    opacity:0; animation:fadeSlideUp .7s cubic-bezier(.22,.61,.36,1) .34s both;
+  }
+  .name-form{width:100%; max-width:380px; display:flex; flex-direction:column; gap:14px;
+    opacity:0; animation:fadeSlideUp .7s cubic-bezier(.22,.61,.36,1) .46s both;}
+  .name-form input{
+    width:100%; padding:17px 18px; border-radius:12px;
+    background:rgba(244,241,234,0.06); border:1.5px solid var(--line);
+    color:var(--text-0); font-size:1.05rem; font-family:'Fraunces',serif;
+    transition:border-color .2s, background .2s, box-shadow .2s;
+  }
+  .name-form input::placeholder{color:rgba(244,241,234,0.32); font-family:'Inter',sans-serif; font-size:0.95rem;}
+  .name-form input:focus{border-color:var(--cyan); background:rgba(244,241,234,0.09); box-shadow:0 0 0 4px rgba(63,209,217,0.12);}
+
+  .btn{
+    padding:16px 24px; border-radius:12px; font-weight:600; font-size:0.95rem;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease, opacity .15s ease, background .2s;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:active{transform:translateY(0) scale(.98);}
+  .btn-primary{background:linear-gradient(135deg, var(--cyan), var(--cyan-dim)); color:var(--bg-0);}
+  .btn-primary:hover{box-shadow:0 10px 30px -8px rgba(63,209,217,0.55);}
+  .btn-primary:disabled{opacity:0.3; transform:none; box-shadow:none; cursor:not-allowed;}
+  .btn-gold{background:linear-gradient(135deg, var(--gold), var(--gold-dim)); color:var(--bg-0);}
+  .btn-gold:hover{box-shadow:0 10px 30px -8px rgba(227,178,77,0.55);}
+  .btn-gold:disabled{opacity:0.28; transform:none; box-shadow:none; cursor:not-allowed;}
+  .btn-ghost{background:rgba(244,241,234,0.04); color:var(--text-0); border:1.5px solid var(--line);}
+  .btn-ghost:hover{background:rgba(244,241,234,0.09); border-color:rgba(244,241,234,0.28);}
+  .btn-ghost:disabled{opacity:0.25; transform:none; cursor:not-allowed;}
+  .btn-sm{padding:10px 17px; font-size:0.83rem; border-radius:9px;}
+
+  .gate-hint{font-size:0.76rem; color:var(--text-2); margin-top:16px;
+    opacity:0; animation:fadeSlideUp .7s cubic-bezier(.22,.61,.36,1) .56s both;}
+
+  @keyframes fadeSlideUp{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+
+  .home-head{margin-bottom:30px; animation:fadeSlideUp .6s cubic-bezier(.22,.61,.36,1) .05s both;}
+  .home-head .eyebrow{font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--cyan); margin-bottom:10px;}
+  .home-head h1{font-size:1.95rem; font-weight:560; letter-spacing:-0.015em; margin-bottom:9px;}
+  .home-head p{color:var(--text-1); font-size:0.96rem; line-height:1.55; max-width:560px;}
+
+  .overall-bar{
+    width:100%; height:7px; border-radius:100px; background:rgba(244,241,234,0.08);
+    margin:24px 0 6px; overflow:hidden;
+  }
+  .overall-bar-fill{height:100%; background:linear-gradient(90deg, var(--cyan), var(--gold)); border-radius:100px; transition:width .6s cubic-bezier(.22,.61,.36,1); box-shadow:0 0 12px 0 rgba(63,209,217,0.5);}
+  .overall-label{font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--text-2); margin-bottom:28px; letter-spacing:0.02em;}
+
+  .topic-list{display:flex; flex-direction:column; gap:16px;}
+  .topic-card{
+    background:var(--paper); color:var(--ink); border-radius:16px; padding:24px 26px;
+    position:relative; overflow:hidden; opacity:0;
+    animation:fadeSlideUp .55s cubic-bezier(.22,.61,.36,1) forwards;
+    box-shadow:0 18px 40px -22px rgba(0,0,0,0.55);
+    transition:transform .25s cubic-bezier(.22,.61,.36,1), box-shadow .25s ease;
+  }
+  .topic-card:hover{transform:translateY(-3px); box-shadow:0 24px 50px -20px rgba(0,0,0,0.6);}
+  .topic-card::before{
+    content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--tcolor, var(--cyan));
+  }
+  .topic-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:16px;}
+  .topic-num{
+    font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--tcolor,var(--ink-soft)); letter-spacing:0.06em; font-weight:600;
+  }
+  .topic-title{font-family:'Fraunces',serif; font-weight:600; font-size:1.26rem; letter-spacing:-0.01em; margin-top:3px;}
+  .topic-desc{font-size:0.84rem; color:#5b6670; line-height:1.5; margin-top:7px; max-width:480px;}
+
+  .mode-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
+  .mode-btn{
+    flex:1; min-width:160px; text-align:left; padding:14px 15px; border-radius:11px;
+    background:rgba(11,18,32,0.035); border:1.5px solid rgba(11,18,32,0.09);
+    display:flex; flex-direction:column; gap:7px; transition:background .18s, border-color .18s, transform .18s;
+  }
+  .mode-btn:hover{background:rgba(11,18,32,0.075); border-color:rgba(11,18,32,0.22); transform:translateY(-1px);}
+  .mode-btn .mtop{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .mode-btn .mlabel{font-size:0.82rem; font-weight:600; display:flex; align-items:center; gap:7px;}
+  .mode-btn .mprog{font-size:0.7rem; color:#5b6670; font-family:'JetBrains Mono',monospace;}
+  .mode-badge{
+    font-size:0.63rem; padding:3px 8px; border-radius:100px; font-weight:700; letter-spacing:0.03em;
+  }
+  .badge-done{background:var(--green); color:#0B1220;}
+  .badge-progress{background:var(--gold); color:#0B1220;}
+  .badge-new{background:rgba(11,18,32,0.08); color:#5b6670;}
+
+  .back-row{margin-bottom:20px; animation:fadeSlideUp .5s cubic-bezier(.22,.61,.36,1) both;}
+  .quiz-topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; width:100%;
+    animation:fadeSlideUp .5s cubic-bezier(.22,.61,.36,1) .05s both;}
+  .quiz-meta{font-family:'JetBrains Mono',monospace; font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent);}
+  .quiz-counter{font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--text-2);}
+
+  .dot-row{display:flex; gap:5px; width:100%; margin-bottom:28px;
+    animation:fadeSlideUp .5s cubic-bezier(.22,.61,.36,1) .1s both;}
+  .pip{flex:1; height:5px; border-radius:100px; background:rgba(244,241,234,0.1); transition:background .3s ease, box-shadow .3s ease;}
+  .pip.filled{background:var(--accent);}
+  .pip.current{background:var(--text-0); box-shadow:0 0 10px 1px rgba(244,241,234,0.5);}
+
+  .qcard-outer{perspective:2200px;}
+  .qcard{
+    background:var(--paper); color:var(--ink); border-radius:20px; padding:38px 34px;
+    min-height:350px; display:flex; flex-direction:column; position:relative;
+    box-shadow:0 24px 60px -22px rgba(0,0,0,0.6);
+    transition:transform .32s cubic-bezier(.22,.61,.36,1), opacity .32s cubic-bezier(.22,.61,.36,1);
+  }
+  .qcard::before{
+    content:''; position:absolute; left:26px; right:26px; top:0; height:3px; border-radius:0 0 4px 4px;
+    background:var(--accent); opacity:.75;
+  }
+  .card-exit-left{transform:translateX(-36px) scale(.97); opacity:0;}
+  .card-exit-right{transform:translateX(36px) scale(.97); opacity:0;}
+  .card-enter-right{transform:translateX(36px) scale(.97); opacity:0; transition:none !important;}
+  .card-enter-left{transform:translateX(-36px) scale(.97); opacity:0; transition:none !important;}
+
+  .qkicker{font-family:'JetBrains Mono',monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--cyan-dim); font-weight:600; margin-bottom:16px;}
+  .qtext{font-family:'Fraunces',serif; font-size:1.4rem; line-height:1.42; font-weight:500; flex:1;}
+
+  .flip-scene{perspective:1800px; margin-top:4px; flex:1; display:flex; cursor:pointer; min-height:220px;}
+  .flip-card{
+    width:100%; position:relative; transform-style:preserve-3d;
+    transition:transform .6s cubic-bezier(.34,1.15,.34,1); min-height:220px;
+  }
+  .flip-card.flipped{transform:rotateY(180deg);}
+  .flip-face{
+    position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    display:flex; flex-direction:column; justify-content:center;
+    min-height:220px;
+  }
+  .flip-face.back{
+    transform:rotateY(180deg);
+    overflow-y:auto;
+    max-height:320px;
+    padding:4px 0;
+  }
+  .flip-answer-text{
+    font-family:'Fraunces',serif;
+    font-size:1.12rem;
+    line-height:1.62;
+    color:#2b3745;
+    font-weight:400;
+    max-height:280px;
+    overflow-y:auto;
+    padding-right:6px;
+    scrollbar-width:thin;
+  }
+  .flip-answer-text::-webkit-scrollbar{
+    width:5px;
+  }
+  .flip-answer-text::-webkit-scrollbar-track{
+    background:rgba(11,18,32,0.05);
+    border-radius:10px;
+  }
+  .flip-answer-text::-webkit-scrollbar-thumb{
+    background:var(--gold-dim);
+    border-radius:10px;
+  }
+  .flip-hint{
+    position:absolute; bottom:0; right:2px; color:var(--ink-soft); opacity:0.32;
+    animation:floatPulse 2.6s ease-in-out infinite;
+  }
+  @keyframes floatPulse{ 0%,100%{opacity:0.22; transform:translateY(0) rotate(0deg);} 50%{opacity:0.5; transform:translateY(-2px) rotate(24deg);} }
+  .flip-scene:active .flip-card:not(.flipped){transform:scale(.985);}
+
+  .quiz-nav{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:24px;
+    animation:fadeSlideUp .5s cubic-bezier(.22,.61,.36,1) .15s both;}
+  .nav-btn{
+    display:flex; align-items:center; gap:8px; padding:14px 22px; border-radius:12px; font-weight:600; font-size:0.9rem;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease, opacity .15s ease, background .2s;
+  }
+  .nav-btn:hover:not(:disabled){transform:translateY(-2px);}
+  .nav-btn:active:not(:disabled){transform:translateY(0) scale(.98);}
+  .nav-btn:disabled{opacity:0.25; cursor:not-allowed; transform:none;}
+  .nav-prev{background:rgba(244,241,234,0.05); border:1.5px solid var(--line); color:var(--text-0);}
+  .nav-prev:hover:not(:disabled){background:rgba(244,241,234,0.1);}
+  .nav-next{background:linear-gradient(135deg, var(--gold), var(--gold-dim)); color:var(--bg-0);}
+  .nav-next:hover:not(:disabled){box-shadow:0 10px 26px -8px rgba(227,178,77,0.5);}
+
+  .results-card{background:var(--paper); color:var(--ink); border-radius:20px; padding:48px 34px; text-align:center;
+    box-shadow:0 24px 60px -22px rgba(0,0,0,0.6); animation:fadeSlideUp .5s cubic-bezier(.22,.61,.36,1) both;}
+  .results-eyebrow{font-family:'JetBrains Mono',monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--cyan-dim); margin-bottom:22px;}
+  .score-ring-wrap{
+    width:172px; height:172px; border-radius:50%; margin:0 auto 22px; position:relative;
+    display:flex; align-items:center; justify-content:center;
+    background:conic-gradient(var(--gold-dim) 0%, rgba(11,18,32,0.08) 0);
+  }
+  .score-ring-inner{
+    width:140px; height:140px; border-radius:50%; background:var(--paper);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08) inset;
+  }
+  .score-pct{font-family:'Fraunces',serif; font-size:2.4rem; font-weight:600;}
+  .score-pct-label{font-family:'JetBrains Mono',monospace; font-size:0.6rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft); margin-top:2px;}
+  .results-verdict{font-family:'Fraunces',serif; font-size:1.15rem; font-weight:560; margin-bottom:6px;}
+  .results-sub{color:#5b6670; font-size:0.9rem; margin-bottom:30px;}
+  .results-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+
+  @media (max-width:600px){
+    .gate h1{font-size:2.05rem;}
+    .qcard{padding:28px 22px; min-height:300px;}
+    .topic-card{padding:19px;}
+    .mode-row{flex-direction:column;}
+    .nav-btn{padding:13px 16px; flex:1;}
+    .nav-btn span.nb-label{display:inline;}
+    .flip-face.back{max-height:260px;}
+    .flip-answer-text{max-height:220px; font-size:1rem;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<svg class="bg-curve" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path id="curveDraw" d="M -50 130 C 260 150, 390 500, 750 630 S 1250 790, 1550 810" stroke="#3FD1D9" stroke-width="1.4" fill="none" opacity="0.4"/>
+  <path id="curveDrawFaint" d="M -50 70 C 310 100, 510 300, 770 420 S 1200 560, 1550 610" stroke="#E3B24D" stroke-width="1" fill="none" opacity="0.28"/>
+  <circle r="4.2" fill="#3FD1D9" opacity="0.85">
+    <animateMotion dur="9s" begin="2.4s" repeatCount="indefinite" path="M -50 130 C 260 150, 390 500, 750 630 S 1250 790, 1550 810"/>
+  </circle>
+  <circle r="9" fill="#3FD1D9" opacity="0.18">
+    <animateMotion dur="9s" begin="2.4s" repeatCount="indefinite" path="M -50 130 C 260 150, 390 500, 750 630 S 1250 790, 1550 810"/>
+  </circle>
+</svg>
+<div class="bg-grid"></div>
+
+<div class="app" id="app"></div>
+
+<script>
+/* ============================================================
+   DATA — PCG 421: Natural Pesticides, Molluscicides, Herbicides & Hallucinogens
+   FULLY COMPREHENSIVE — Covers EVERY slide detail
+   ============================================================ */
+const SECTIONS = [
+  // ========= SECTION 1: NATURAL PESTICIDES =========
+  {
+    id:'natural-pesticides',
+    color:'#3FD1D9',
+    num:'01',
+    title:'Natural Pesticides',
+    desc:'Definition of pesticides, types, plants with pesticidal activity (Pyrethrum, Derris, Lonchocarpus, Nicotine, Cevadilla, Ryania, Neem), synthetic pesticides (organochlorines, organophosphates, carbamates), and primary benefits of pest control.',
+    short:[
+      {q:"Define pesticide according to FAO.", a:"Any substance or mixture of substances intended for preventing, destroying, or controlling any pest, including vectors of human or animal disease, unwanted species of plants or animals, causing harm during or otherwise interfering with the production, processing, storage, transport, or marketing of food, agricultural commodities, wood and wood products or animal feed-stuffs, or substances that may be administered to animals for the control of insects, arachnids, or other pests in or on their bodies."},
+      {q:"What does the term pesticide also include according to FAO?", a:"Substances intended for use as a plant growth regulator, defoliant, desiccant, or agent for thinning fruit or preventing the premature fall of fruit. Also used as substances applied to crops either before or after harvest to protect the commodity from deterioration during storage and transport."},
+      {q:"List the types of pesticides by target pest group.", a:"Acaricides (ticks, mites), Algicides (algae), Avicides (birds), Bactericides (bacteria), Fungicides (fungi and oomycetes), Herbicides (plants), Insecticides (insects), Miticides (mites), Molluscicides (snails), Nematicides (nematodes), Rodenticides (rodents), Slimicides (algae, bacteria, fungi, slime molds), Virucides (viruses)."},
+      {q:"What are acaricides and what pests do they target?", a:"Acaricides are pesticides that target mites and ticks (small arachnids of the order Acarina). Specific mites infest crude drugs and food; ticks are blood-sucking parasites responsible for microbial infections like Lyme disease and protozoal diseases in animals."},
+      {q:"Which essential oil was most effective for controlling house-dust mites according to Burgess et al. (1996)?", a:"Tea tree oil was the most effective, giving 100% immobilization of house-dust mites at 30 min, and 100% mortality at 2 h. Lavender oil gave 87% and 87%, while lemon oil gave 63% and 80% respectively."},
+      {q:"What plant has been proposed as an anti-tick pasture plant?", a:"Gynandropsis gynandron (East African annual species) has been proposed as an anti-tick pasture plant as it disrupts the free-living stages of Rhipicephalus appendiculatus, the vector of the pathogen causing East Coast fever in animals."},
+      {q:"What are the major constituents of the essential oil of Gynandropsis gynandron?", a:"Carvacrol, phytol and linalool are the major constituents, although greatest repellency towards the tick was shown by a number of minor constituents. Methyl isothiocyanate (2.1%) also contributes to the activity."},
+      {q:"What is Pyrethrum Flower and what is its botanical name?", a:"Pyrethrum flowers (Insect flowers, Dalmatian insect flowers) are the dried flower-heads of Chrysanthemum cinerariifolium (Trev.) Vis. [Tanacetum cinerariifolium, Pyrethrum cinerariifolium] of the family Compositae."},
+      {q:"What are the active insecticidal principles in Pyrethrum?", a:"Pyrethrin I, jasmolin I and cinerin I are esters of chrysanthemic acid, while pyrethrin II, jasmolin II and cinerin II are esters of pyrethric acid. The alcohol component of the pyrethrins is pyrethrolone and of the cinerins is cinerolone."},
+      {q:"What is the difference between pyrethrin I and pyrethrin II?", a:"Pyrethrin I, jasmolin I and cinerin I are esters of chrysanthemic acid (chrysanthemum monocarboxylic acid), while pyrethrin II, jasmolin II and cinerin II are esters of pyrethric acid (monomethyl ester of chrysanthemum dicarboxylic acid)."},
+      {q:"What is the role of pyrethrin I and pyrethrin II in insecticidal activity?", a:"Pyrethrin II is responsible for the rapid knock-down action, while pyrethrin I is responsible for lethality to insects. The popularity of pyrethrum derived from its rapid knock-down action, lethality to insects and low mammalian toxicity."},
+      {q:"How are synthetic analogues of pyrethrins different from natural pyrethrins?", a:"Synthetic analogues have higher insecticidal activity (over 1000 times that of pyrethrin I), more photostability, and similar low toxicity. They have virtually displaced pyrethrin from the market, particularly in domestic insecticidal sprays."},
+      {q:"What are the natural sources of rotenone?", a:"Rotenone is found in the roots of many species of Derris and Lonchocarpus (Leguminosae), as well as in Millettia, Neorautanenia and Tephrosia. Derris is indigenous to Malaya; Lonchocarpus is indigenous to Peru and Brazil."},
+      {q:"What is the chemical nature and toxicity of rotenone?", a:"Rotenone is a colourless crystalline isoflavone derivative, insoluble in water but soluble in many organic solvents. It is biosynthesized from acetate, malonate and phenylalanine. Its toxicity to mammals limits its usefulness."},
+      {q:"What other compounds are found in Derris and Lonchocarpus roots besides rotenone?", a:"The roots also contain deguelin (similar to rotenone but with a gem-dimethylpyran moiety), flavonoids and stilbenes with the same moiety as minor components. Rotenoid derivatives with larvicidal properties have been isolated from Derris trifoliata."},
+      {q:"What is the history of nicotine as an insecticide?", a:"As early as 1763, nicotine in the form of a tea prepared from tobacco was recommended for the destruction of aphids. It has long been used as an effective insecticide but is gradually being replaced by safer products."},
+      {q:"What are the main Nicotiana species and their uses?", a:"Tobacco for smoking, chewing and snuffing is prepared from the cultivated Virginian tobacco, N. tabacum, and the Turkish tobacco, N. rustica. N. tabacum is of hybrid origin."},
+      {q:"What are the insecticidal alkaloids found in Nicotiana species?", a:"Nicotine is the characteristic alkaloid. Other species (e.g., N. glutinosa) produce nornicotine, while some (e.g., N. glauca) contain anabasine. Nornicotine and anabasine are also insecticidal."},
+      {q:"What is Cevadilla or sabadilla and what are its active constituents?", a:"Cevadilla consists of the seeds of Schoenocaulton officinale (Liliaceae). They contain about 2-4% of mixed alkaloids known as 'veratrine', with chief alkaloids being cevadine and veratridine."},
+      {q:"What is the source of ryanodine and its insecticidal use?", a:"Ryanodine is the principal alkaloid from the roots and stems of Ryania speciosa (Flacourtiaceae). It is used in the control of various lepidopterous larvae which attack fruits, and particularly the European corn borer."},
+      {q:"What is Neem and what is its main active ingredient?", a:"Neem is derived from the neem tree (Azadirachta indica) belonging to the Meliaceae family. The main active ingredient is azadirachtin, which both deters and kills many species of caterpillars, thrips and whitefly."},
+      {q:"What is the stability of neem solution and how should it be applied?", a:"A neem solution loses its effectiveness within about 8 hours after preparation, and when exposed to direct sunlight. It is most effective to apply neem in the evening, directly after preparation, under humid conditions or when the plants and insects are damp."},
+      {q:"What is the percentage of oil in neem seeds and the role of azadirachtin?", a:"Seeds from neem tree comprises 40% of oil with azadirachtin as the major active ingredient responsible for the insecticidal activity. Neem oil contains more than a dozen azadirachtin analogs."},
+      {q:"What is Red Squill and what is its active compound?", a:"Red squill is a variety of Urginea maritima (Liliaceae). In addition to other cardioactive glycosides, the bulb contains the glucosides scilliroside and scillirubroside. Unlike other mammals, rodents do not regurgitate the squill bulb, and death follows convulsions and respiratory failure."},
+      {q:"What is the traditional use of strychnine as a rodenticide?", a:"Strychnine, from Strychnos species (Loganiaceae), has been used traditionally for the extermination of moles, but its toxicity to other animals and its painful poisonous action do not make it a poison of choice."},
+      {q:"What are the main classes of synthetic pesticides?", a:"Prominent insecticide families include organochlorines, organophosphates, and carbamates. Organochlorine hydrocarbons (e.g., DDT) operate by disrupting the sodium/potassium balance of the nerve fiber. Organophosphates and carbamates inhibit acetylcholinesterase."},
+      {q:"How do organochlorine pesticides work?", a:"They operate by disrupting the sodium/potassium balance of the nerve fiber, forcing the nerve to transmit continuously. Their toxicities vary greatly, but they have been phased out because of their persistence and potential to bioaccumulate."},
+      {q:"How do organophosphates and carbamates work?", a:"Both operate through inhibiting the enzyme acetylcholinesterase, allowing acetylcholine to transfer nerve impulses indefinitely and causing symptoms such as weakness or paralysis. Organophosphates are quite toxic to vertebrates and have in some cases been replaced by less toxic carbamates."},
+      {q:"What are the primary benefits of controlling pests?", a:"Controlling pests and plant disease vectors improves crop yields, crop/livestock quality, and controls invasive species. Controlling human/livestock disease vectors saves lives and reduces diseases (e.g., malaria with DDT). Controlling organisms that harm human activities protects structures, clears drivers' view, and prevents hazards."},
+      {q:"What are the subclasses of carbamates?", a:"Thiocarbamate and dithiocarbamates are subclasses of carbamates. Prominent families of herbicides include phenoxy and benzoic acid herbicides (e.g., 2,4-D), triazines (e.g., atrazine), ureas (e.g., diuron), and Chloroacetanilide (e.g., alachlor)."},
+    ]
+  },
+  // ========= SECTION 2: MOLLUSCICIDES I =========
+  {
+    id:'molluscicides-I',
+    color:'#E3B24D',
+    num:'02',
+    title:'Molluscicides I — Introduction & Plant Sources',
+    desc:'Definition of biocides, molluscicides, schistosomiasis transmission, characteristics of a good molluscicide, classes of molluscicides from plant sources (saponins, terpenes, quinones, flavonoids, alkaloids, etc.), and specific plants with molluscicidal activity.',
+    short:[
+      {q:"What is a biocide?", a:"A biocide can be a pesticide (fungicides, herbicides, insecticides, algicides, molluscicides, miticides, piscicides, rodenticides, slimicides) or an antimicrobial (germicides, antibiotics, antibacterials, antivirals, antifungals, antiprotozoals, antiparasitics)."},
+      {q:"What are biocides used for?", a:"Biological products are used to protect people and animals, preserve goods, stop pests like insects or rodents, and control viruses, bacteria and fungi through chemical or biological action. Common examples are disinfectants, wood preservatives and insect repellents."},
+      {q:"What are the four main groups of biocides in the Biocidal Products classification?", a:"Main Group 1: Disinfectants and general biocidal products; Main Group 2: Preservatives; Main Group 3: Pest control (Rodenticides, Avicides, Molluscicides, Piscicides, Insecticides, Acaricides, Repellents, attractants, Control of other vertebrates); Main Group 4: Other biocidal products."},
+      {q:"What is schistosomiasis and how is it transmitted?", a:"Schistosomiasis is a water-borne parasitic disease afflicting close to 600 million people worldwide. It is transmitted by freshwater snails of the genera Biomphalaria, Bulinus and Oncomelania. The disease results from infection with any of the five species of Schistosoma (S. mansoni, S. haematobium, S. japonicum, S. mekongi, S. intercalatum)."},
+      {q:"What are the characteristics of a good molluscicide?", a:"1. Low toxicity for man, domestic animals, game and fish; should kill snails and their eggs. 2. Active at very low concentrations. 3. Low cost. 4. Reasonably safe in the hands of trained but relatively unsophisticated people. 5. Stable with simple durable equipment. 6. Stable in storage and in the habitat after use. 7. Tests should be available to measure the concentrations used in the field."},
+      {q:"What are the two major classes of saponins?", a:"(a) Triterpene glycosides (Triterpenoid saponins) — containing a triterpene as aglycone (e.g., Oleanolic acid). (b) Steroidal saponins (Spirostanol Saponins) — containing a steroid as aglycone (e.g., Digitogenin) or containing a steroidal alkaloid as aglycone (e.g., Solasodine)."},
+      {q:"What is the difference between monodesmosidic and bidesmosidic saponins?", a:"When only one sugar chain is attached to the aglycone (usually at C3), the saponins are monodesmosidic. When two sugar chains are attached at C3 and often at C28 (triterpene glycosides) or C26 (steroid/furostanol), they are bidesmosidic. Monodesmosidic saponins are surface-active, lower surface tension, form stable foams, complex with sterols and haemolyse erythrocytes. Bidesmosidic saponins lack many of these properties."},
+      {q:"What is the molluscicidal activity of Phytolacca dodecandra?", a:"Dried endod berries contain up to 30% saponins. The monodesmosidic saponins (glycoside chain at position 3) are active against Biomphalaria glabrata snails, whereas the bidesmosidic saponins (glycoside chain at positions 3 and 28) are inactive."},
+      {q:"What is the molluscicidal activity of Swatzia madagascariensis?", a:"The major saponin responsible for molluscicidal activity is a monodesmoside of oleanolic acid with LC100 toxicity to Bulinus globosus and Biomphalaria glabrata snails at 3 mg/L. Other saponins isolated include glucuronides of oleanolic acid and gypsogenin."},
+      {q:"What is the local name of Tetrapleura tetraptera and its molluscicidal activity?", a:"Tetrapleura tetraptera is known locally as 'ARIDAN' in South West Nigeria. Extracts of the fruits possess molluscicidal activities comparable to Phytolacca dodecandra. The saponins responsible are novel N-acetyl glycosides with either oleanolic acid (e.g., Aridanin) or echinocystic acid as the aglycone."},
+      {q:"What is the molluscicidal activity of Dialium guineense?", a:"Four triterpenoid monodesmosidic saponins were isolated from the water extracts of the fruits and leaves of D. guineense. Three compounds from the fruits were glucuronides of oleanolic acid while the fourth from the leaves was oleanolic acid monosaccharide."},
+      {q:"What is the molluscicidal activity of Lagenaria breviflora?", a:"Three bidesmosidic glycosides with sugars attached at both positions C-3 and C-28 of the oleanolic acid skeleton were isolated from the seeds. These saponins have high molluscicidal activities with LD50 at 23 ppm, 13 ppm and 8.5 ppm, respectively, against Biomphalaria pfeifferi."},
+      {q:"What is the molluscicidal constituent of Balanites aegytiaca?", a:"Spirostanol saponins with yamogenin as the aglycone were found to be the constituents responsible for its molluscicidal activity."},
+      {q:"What are the molluscicidal steroid glycoalkaloids and their activity?", a:"Three azaspirostanol saponins — Solasonine, Solamargine and Solanine — isolated from Solanaceae family members are toxic to snails. A mixture of Solanine and Solamargine killed all Lymnaea cubensis snails at 10 ppm and all Biomphalaria glabrata snails at 25 ppm. Tomatine was even more active. The aglycones Solasodine and tomatidine were completely inactive."},
+      {q:"What are the molluscicidal monoterpenes?", a:"Thymol, carvacrol, and limonene from plants of the genus Lippia have been reported to be toxic toward Biomphalaria glabrata."},
+      {q:"What are the molluscicidal diterpenes?", a:"Kaur-16-en-19-oic acid from Wedelia scaberrima (Compositae) was found to be molluscicidal against Biomphalaria glabrata. Trans-clerodane-type diterpene from Baccharis trimera produced only feeble toxicity (100 ppm)."},
+      {q:"What are the molluscicidal sesquiterpenes?", a:"Muzigadial and Warburganal (non-lactonic simple sesquiterpene aldehydes) from Warburgia ugandensis are toxic to Biomphalaria pfeifferi and Lymnaea natalensis at 5-10 ppm. Ambrosin and damsin from Ambrosia maritima had activity against Bulinus alexandrina and B. truncatus at 8.5 to 13.5 ppm."},
+      {q:"What are the molluscicidal iridoids?", a:"Ligstroside and eluropein from Olea europaea fruits have activity against B. glabrata (100 ppm and 250 ppm). Oruwacin, an iridoid ferulate from Morinda lucida leaves, was 100% active against Bulinus rohlfsii, B. globosus, and Biomphalaria pfeifferi at 2.5-5 ppm."},
+      {q:"What are the molluscicidal naphthoquinones?", a:"7-methyl-juglone from Diospyros usambarensis is toxic to Biomphalaria glabrata at 5 mg/L. Plumbagin (isomeric compound) is active at 2 mg/L. Simple naphthoquinones like juglone and 7-methyljuglone have LC100 of 5 ppm."},
+      {q:"What are the molluscicidal anthraquinones from Morinda lucida?", a:"Rubiadin, rubiadin-1 methyl ether, 2-methyl anthraquinone, damnacanthal, soranjidiol-diacetate and oruwal all showed 100% toxicity to Biomphalaria rohlfsi and Bulinus globosus snails at 10 mg/L."},
+      {q:"What are the molluscicidal flavonoids and chalcones?", a:"2,4-dihydroxy-3',6'-dimethoxychalcone from Polygonum senegalense is active at 40 ppm against Biomphalaria pfeifferi and B. sudanica within 6 h."},
+      {q:"What are the molluscicidal alkenyl phenols from cashew nuts?", a:"Unsaturated anacardic acids from Anacardium occidentalis shells are potent molluscicides. The triene component (6-(8,11,4-pentadecatrienyl) salicylic acid) has the highest activity against Biomphalaria glabrata (LC50 0.35 ppm, 24 hrs), followed by diene (LC50 0.9 ppm) and monoene (LC50 1.4 ppm)."},
+      {q:"What are the molluscicidal coumarins?", a:"Heliettin and imperatorin from Clausena anisata (Rutaceae) killed 100% of Bulinus globosus at 8 mg/L after 48 hr. Molluscicidal activity of coumarins depends on the nature of substitutes and the ring system, with chromene and furan ring-containing compounds being most active."},
+      {q:"What is the molluscicidal activity of tannins?", a:"Plants rich in tannins such as Krameria triandra, Hammamelis virginiana and Quercus species have strong activity at 50, 100 and 200 ppm. The fruits of Acacia nilotica have activity due to tannins. Tannins may prove to be less toxic to non-target organisms than saponins."},
+      {q:"What is the molluscicidal alkaloid from Calpurnia aurea?", a:"2,3-dehydro-O-(2-pyrrolycarbonyl) virgiline, a quinolinine alkaloid from the leaves of Calpurnia aurea, kills Biomphalaria glabrata at 130 ppm within 48 hr."},
+      {q:"What are the molluscicidal homoerythrina alkaloids?", a:"Dysazecline, Dyshomerythrine, 3-epishelhammericine, 2,7-dihydrohomoeysotrine, 3-epi-1,2-hydroxyschethamericine, Homolaudnosine and Dysoxyline isolated from Dysoxylum lenticellare exhibit molluscicidal activity."},
+    ]
+  },
+  // ========= SECTION 3: MOLLUSCICIDES II =========
+  {
+    id:'molluscicides-II',
+    color:'#4FD189',
+    num:'03',
+    title:'Molluscicides II — Snail Hosts & Synthetic Molluscicides',
+    desc:'Freshwater snail intermediate hosts (Bulinus, Biomphalaria, Oncomelania), classification of snails, synthetic molluscicides (niclosamide, N-trityl morpholine), limitations of synthetic molluscicides, and cost/availability issues.',
+    short:[
+      {q:"What are the three main genera of freshwater snails that serve as intermediate hosts for Schistosoma species?", a:"Bulinus spp. are intermediate hosts for S. haematobium and S. intercalatum; Biomphalaria spp. are parasitized by S. mansoni; Oncomelania spp. are intermediate hosts for S. japonicum."},
+      {q:"What is the taxonomic classification of freshwater snail intermediate hosts?", a:"Kingdom: Animalia; Sub-kingdom: Metazoa; Phylum: Mollusca; Class: Gastropoda; Sub-class: Pulmonata; Order: Basommatophorida. Genera: Bulinus, Biomphalaria, Oncomelania, Lymnaea, Lanistes."},
+      {q:"What are the species of Bulinus that serve as intermediate hosts?", a:"Bulinus globosus, Bulinus truncatus, and Bulinus africanus."},
+      {q:"What are the species of Biomphalaria that serve as intermediate hosts?", a:"Biomphalaria alexandrina, Biomphalaria glabrata, and Biomphalaria pfeifferi."},
+      {q:"What are the species of Oncomelania that serve as intermediate hosts?", a:"Oncomelania lupensis."},
+      {q:"What is the most commonly used synthetic molluscicide recommended by WHO?", a:"Niclosamide ('Bayluscide') is the synthetic molluscicide of choice recommended by WHO for large scale use."},
+      {q:"What is the chemical name of niclosamide?", a:"2',5-Dichloro-4'-nitrosalicylanilide."},
+      {q:"What is the molluscicidal activity of niclosamide?", a:"Niclosamide is highly active at all stages of the snail life cycle, killing 100% of Biomphalaria glabrata adults at 1.5 mg/L after 2 hours, and egg masses at below 1 mg/L after 24 hours. S. mansoni larvae are killed within minutes at 0.3 mg/L."},
+      {q:"What are the drawbacks of niclosamide?", a:"The main drawbacks are high price and the fact that formulation causes high fish mortality at concentrations used to control snails. Increased tolerance has been observed among Bulinus truncatus in the field and laboratory-reared B. glabrata."},
+      {q:"What are the limitations of synthetic molluscicides?", a:"(i) Need for repeated and constant application over prolonged periods with rigorous monitoring. (ii) Danger of environmental pollution with harmful effects on non-target organisms. (iii) Prohibitive cost — endemic countries cannot afford to import these chemicals."},
+      {q:"How much does niclosamide cost annually per capita?", a:"Niclosamide (Bayluscide) costs US $1-4 per capita annually when used for control operations, making it out of the reach of most endemic countries."},
+      {q:"What older chemicals were replaced by niclosamide?", a:"Copper sulphate and sodium pentachlorophenate were the older chemicals now replaced by niclosamide ('Bayluscide') and N-trityl morpholine ('Frescon')."},
+      {q:"What molluscicide is effective against amphibian snail vectors of S. japonicum?", a:"Calcium cyanamide or yuramin are very effective molluscicides for amphibian snail vectors of S. japonicum."},
+      {q:"What is N-trityl morpholine?", a:"N-trityl morpholine ('Frescon') is a synthetic molluscicide that replaced older chemicals alongside niclosamide."},
+      {q:"How should molluscicides be administered?", a:"Molluscicides can be applied focally or area-wide depending on specific situations. Administration must be carried out under the direction of those with expert knowledge and experience to assure effective action against snails and minimal risk to man and other living things."},
+    ]
+  },
+  // ========= SECTION 4: HERBICIDES =========
+  {
+    id:'herbicides',
+    color:'#FF6B52',
+    num:'04',
+    title:'Herbicides',
+    desc:'Definition of herbicides, mode of action (auxin mimics, mitosis inhibitors, photosynthesis inhibitors, amino acid synthesis inhibitors, lipid biosynthesis inhibitors), classification (by application method, mode of action, mobility, time, molecular structure), formulations, widely used herbicides, and herbicidal plants.',
+    short:[
+      {q:"What are herbicides?", a:"Herbicides belong to a group of chemicals known as pesticides, which prevent, destroy, repel, or mitigate any pest. Herbicides are any chemical substance that is used to specifically kill plants."},
+      {q:"What is an herbicide's mode of action?", a:"An herbicide's mode of action is the biochemical or physical mechanism by which it kills plants. Most herbicides kill plants by disrupting or altering one or more of their metabolic processes, principally affecting processes exclusive to plants like photosynthesis or production of aliphatic amino acids."},
+      {q:"What is the difference between pre-emergent and post-emergent herbicides?", a:"Pre-emergent herbicides are applied to the soil before the weed germinates, disrupting germination or killing the germinating seedling. Post-emergent herbicides are applied directly to already established plants and/or soil."},
+      {q:"What are auxin mimics and how do they work?", a:"Auxin mimics (e.g., 2,4-Dichlorophenoxyacetic acid, clopyralid, picloram, triclopyr) mimic the plant growth hormone auxin, causing uncontrolled and disorganized growth in susceptible plant species."},
+      {q:"What are mitosis inhibitors and how do they work?", a:"Mitosis inhibitors (e.g., fosamine) prevent re-budding in spring and new growth in summer (also known as dormancy enforcers)."},
+      {q:"What are photosynthesis inhibitors and how do they work?", a:"Photosynthesis inhibitors (e.g., hexazinone) block specific reactions in photosynthesis leading to cell breakdown."},
+      {q:"What are amino acid synthesis inhibitors and how do they work?", a:"Amino acid synthesis inhibitors (e.g., glyphosate, imazapyr, imazapic) prevent the synthesis of amino acids required for construction of proteins."},
+      {q:"What are lipid biosynthesis inhibitors and how do they work?", a:"Lipid biosynthesis inhibitors (e.g., fluazifop-p-butyl, sethoxydim) prevent the synthesis of lipids required for growth and maintenance of cell membranes."},
+      {q:"What are soil applied herbicides?", a:"Soil applied herbicides act through root and other underground parts of weeds. Example: Fluchloralin."},
+      {q:"What are foliage applied herbicides?", a:"Foliage applied herbicides are primarily active on the plant foliage. Examples: Glyphosate, Paraquat."},
+      {q:"What is a selective herbicide?", a:"A selective herbicide kills some plant species without injuring others in a mixed growth. Example: Atrazine."},
+      {q:"What is a non-selective herbicide?", a:"A non-selective herbicide destroys the majority of treated vegetation. Example: Paraquat."},
+      {q:"What is a contact herbicide?", a:"A contact herbicide kills those plant parts with which it comes in direct contact. Example: Paraquat."},
+      {q:"What is a translocated/systemic herbicide?", a:"A translocated/systemic herbicide moves from treated parts to untreated areas through xylem/phloem tissues. Example: Glyphosate."},
+      {q:"What is pre-plant application of herbicides?", a:"Application of herbicides before the crop is planted or sown. Example: Fluchloralin applied to soil before sowing rainfed groundnut, or glyphosate applied on foliage of perennial weeds before planting."},
+      {q:"What is pre-emergence application of herbicides?", a:"Application of herbicides before a crop or weed has emerged. Example: Atrazine, Pendimethalin, Butachlor applied after sowing but before emergence."},
+      {q:"What is post-emergence application of herbicides?", a:"Herbicide application after the emergence of crop or weed. Example: Glyphosate, Paraquat, 2,4-D. Early post-emergence is spraying 2-3 weeks after sowing in slow-growing crops."},
+      {q:"What are inorganic herbicides?", a:"Inorganic herbicides contain no carbon atoms in their molecules. Examples: Acids (arsenic acid, sulphuric acid) and Salts (borax, copper sulphate, sodium arsenite, copper nitrate)."},
+      {q:"What are organic herbicides and their subclasses?", a:"Organic herbicides include: Oils (diesel oil, xylene-type), Aliphatics (Dalapon, TCA, Acrolein, Glyphosphate methyl bromide), and Amides (Propanil, butachlor, alachlor, CDAA, Diphenamide, Naptalam, Propachlor)."},
+      {q:"What are emulsifiable concentrates (EC)?", a:"A concentrated herbicide formulation containing organic solvent and adjuvants to facilitate emulsification with water. Example: Butachlor."},
+      {q:"What are wettable powders (WP)?", a:"A herbicide absorbed by an inert carrier together with a surface acting agent, finely ground to form a suspension when agitated with water. Example: Atrazine."},
+      {q:"What are granules (G) in herbicide formulations?", a:"The inert material (carrier) is given a granular shape and the herbicide is mixed with sand, clay, vermiculite, or ground corn cobs as carrier material. Example: Alachlor granules."},
+      {q:"What is glyphosate herbicide and its use?", a:"Glyphosate is applied to leaves of plants, killing both grass and broadleaf plants. It is the most widely used herbicide in the US. The sodium salt form regulates plant growth and ripening of crops."},
+      {q:"What is atrazine herbicide and its use?", a:"Atrazine is used widely for row crops like sorghum, corn, and sugarcane, and also in industrial lawns. It controls grassy and broadleaf weeds."},
+      {q:"What is Sempra herbicide and its use?", a:"Sempra is a selective, post-emergence, systemic herbicide for controlling Cyperus rotundus in maize, wheat, barley, and sugarcane. It was introduced in India by Dhanuka Agritech Ltd."},
+      {q:"What is Gramoxone herbicide and its use?", a:"Gramoxone is a non-selective, contact, fast-acting herbicide containing Paraquat for controlling annual broadleaf weeds and fibrous-rooted grasses. It is used widely on cotton crops."},
+      {q:"What is allelopathy?", a:"Allelopathy refers to a negative or positive effect on one type of plant by a chemical produced by another type of plant. Some plants produce natural herbicides through allelopathy."},
+      {q:"What is the herbicidal compound from Centaurea maculosa?", a:"The root secretes (+) and (-) catechins, but it is (-) catechin which is phytotoxic and accounts for the invasive behavior in the rhizosphere."},
+      {q:"What is the herbicidal compound from Buckwheat (Fagopyrum esculentum)?", a:"The phenolic root exudate, palmitic acid methyl ester and a gallic acid derivative have been implicated as the active constituent."},
+      {q:"What is the herbicidal compound from Eupatorium adenophorum?", a:"5,6-dihydroxycadinan-3-ene-2,7-dione was the only active herbicidal compound among eleven components isolated from the aerial parts."},
+      {q:"What is the natural herbicide from common fescue lawn grass?", a:"The amino acid m-tyrosine is the natural broad-spectrum herbicide that inhibits the growth of weeds. The grass exudes the compound from the roots. It is toxic to plants but not to fungi, mammals or bacteria. Its major drawback is high water solubility."},
+      {q:"Why is catechin from spotted knapweed (Centaurea spp.) a promising natural herbicide?", a:"Catechin is quite stable, does not kill certain grass species (like wheat), can be sprayed or added to soil, is environmentally friendly, is as effective as 2,4-D against weeds, kills weeds within one week, and ordinary tapping of leaves activates the plant's chemical response."},
+    ]
+  },
+  // ========= SECTION 5: HALLUCINOGENS =========
+  {
+    id:'hallucinogens',
+    color:'#9B87F5',
+    num:'05',
+    title:'Hallucinogens — Natural & Synthetic',
+    desc:'Definition of hallucinogens, classification (psychedelics, dissociatives, deliriants), psilocybin and psilocin, peyote and mescaline, Salvia divinorum, LSD, anticholinergics (atropine, scopolamine), Amanita muscaria, DMT, MAOIs, therapeutic uses, and toxicology.',
+    short:[
+      {q:"What are hallucinogens?", a:"Hallucinogens are a class of drugs that cause hallucinations or are psychoactive agents which can cause hallucination, perceptual anomalies and other substantial subjective changes in thoughts, emotions and consciousness. These drugs disrupt the production of serotonin and cause distinct changes in the way the brain processes sensory emotion."},
+      {q:"What distortions do hallucinogens cause in perception?", a:"They distort the way a user perceives time, motion, colours, sounds, and self. The effects vary widely but all change the way people see, hear, taste, smell or feel, and affect mood and thought."},
+      {q:"What are the three major categories of hallucinogens based on receptor activity?", a:"1. Psychedelics (5-HT2A serotonin agonists) — colours, patterns, time distortion, insights. 2. Dissociatives (NMDA glutamate antagonists) — body detachment, floating, out-of-body experience. 3. Deliriants (Muscarinic acetylcholine antagonists) — confusion, real hallucinations, amnesia, delirium."},
+      {q:"What is the simplified meaning of psychedelics, dissociatives, and deliriants?", a:"Psychedelics → Perception changes. You know what's real but senses are weird. Dissociatives → Disconnection from body/mind. You feel separate from yourself. Deliriants → Delirium + confusion. You can't tell real from fake."},
+      {q:"What is psilocybin and its source?", a:"Psilocybin (4-phosphoryloxy-N,N-dimethyltryptamine) is a naturally occurring psychedelic prodrug compound produced by more than 200 species of fungi, mainly Psilocybe spp. mushrooms such as P. azurescens, P. semilanceata, and P. cyanescens."},
+      {q:"What is the relationship between psilocybin and psilocin?", a:"Psilocybin is itself biologically inactive but is quickly converted by the body to the pharmacologically active form psilocin (4-hydroxy-N,N-dimethyltryptamine). Psilocin acts as a 5-HT2A agonist or partial agonist."},
+      {q:"What are the effects and risks of psilocybin consumption?", a:"Panic reactions can occur, especially if ingestion is accidental. Reactions characterized by violent behavior, suicidal thoughts, schizophrenia-like psychosis, and convulsions have been reported. Tolerance builds and dissipates quickly; ingesting more than once a week can lead to diminished effects."},
+      {q:"What is mescaline and its source?", a:"Mescaline (3,4,5-trimethoxyphenethylamine) is a naturally occurring psychedelic protoalkaloid found in the peyote cactus (Lophophora williamsii) and other cacti (San Pedro, Peruvian torch). It is a powerful vision-inducing intoxicant."},
+      {q:"What are the effects of mescaline?", a:"Effects last about 12 hours and include vivid mental images, altered perception of space and time, distorted sense of body, loss of sense of reality. Physical effects include intense nausea, vomiting, pupil dilation, increased heart rate, increased blood pressure, rise in body temperature, headaches, muscle weakness, and impaired motor coordination."},
+      {q:"What is Salvia divinorum and its active constituent?", a:"Salvia divinorum (sage of the diviners) is a plant from southern Mexico and Central/South America. Its leaves and juices produce visions and hallucinations, floating sensations, and time travel experiences. It contains the potent compound salvinorin A, which induces a dissociative state."},
+      {q:"What is LSD and its source?", a:"LSD (d-lysergic acid diethylamide) is a semi-synthetic substance originally derived from ergot, a fungus that grows on rye and other grains. It is one of the most potent mood and perception-altering hallucinogenic drugs, synthesized from lysergic acid."},
+      {q:"What are the anticholinergic hallucinogens and their mechanism?", a:"Atropine and scopolamine are anticholinergic hallucinogens found in Solanaceae plants (Atropa belladonna, Datura stramonium, Hyoscyamus niger). They block acetylcholine receptors (muscarinic acetylcholine receptor antagonists), causing delirium, confusion, dry mouth, tachycardia, and mydriasis."},
+      {q:"What are the toxic effects of anticholinergic hallucinogens?", a:"They produce physiological effects such as dry mouth, blurred vision, loss of motor control, increased heart rate and body temperature. They can be fatal as they cause respiratory failure at doses only slightly higher than the effective dose."},
+      {q:"What are the psychoactive compounds in Amanita muscaria?", a:"Amanita muscaria contains muscimol and ibotenic acid, with small amounts of muscarine and muscazone. Muscimol resembles the neurotransmitter GABA and interacts with GABA receptors, while ibotenic acid acts on glutamate receptors."},
+      {q:"What are the effects of Amanita muscaria?", a:"Effects resemble alcohol with drowsiness, euphoria, dizziness and ataxia leading to a delirious state with visual and auditory disturbances, confusion and agitation. Effects last several hours and are often followed by sedation and sleep. In Europe, it is regarded as poisonous and used as an insecticide."},
+      {q:"What is DMT and its sources?", a:"N,N-Dimethyltryptamine (DMT) is a substituted tryptamine that occurs in many species of plants, animals, and in trace amounts in the human brain. Sources include Anadenanthera peregrina, Virola trees, Phalaris species, Psychotria viridis, Mimosa tenuiflora, Diplopterys cabrerana, and Acacia plants."},
+      {q:"What is Ayahuasca and how does it work?", a:"Ayahuasca is a hallucinogenic brew (tea) made from plants containing DMT along with a vine containing MAO inhibitors (β-carbolines like harmaline and harmine). The MAOIs prevent the normal breakdown of DMT in the digestive tract, making it orally active."},
+      {q:"Why is DMT called the 'businessman's trip'?", a:"DMT has a rapid onset, intense effects, and a relatively short duration of action. It does not exhibit tolerance upon repeated administration of twice a day sessions for 5 consecutive days."},
+      {q:"What are the three major classes of hallucinogens based on chemical structure?", a:"1. Indolealkylamines or tryptamines (e.g., LSD, psilocybin, psilocin). 2. Phenethylamines (e.g., mescaline, MDMA). 3. Cannabinoids."},
+      {q:"What are the four classes of hallucinogens based on basic activity?", a:"1. Serotonergic hallucinogens (LSD, mescaline, psilocybin). 2. Methylated Amphetamines (MDA, MDMA). 3. Anticholinergic hallucinogens (atropine, scopolamine). 4. Dissociative anesthetics (PCP, ketamine)."},
+      {q:"What are the long-term effects of hallucinogens?", a:"High degree of tolerance develops. Long-term effects include persistent psychosis (visual disturbances, disorganized thinking, paranoia, mood disturbances) and Hallucinogen Persisting Perception Disorder (HPPD) or flashbacks (hallucinations, visual disturbances like halos or trails)."},
+      {q:"What is synesthesia in the context of hallucinogens?", a:"Synesthesia is an effect characterized by the perception of a stimulus in a modality other than the one in which it was presented (e.g., a subject may report 'seeing' music). Mood is extremely labile and bizarre cognitive experiences may occur."},
+      {q:"How do LSD-like drugs work mechanistically?", a:"LSD and other drugs in this class mimic serotonin (5-HT) and act as 5-HT2A serotonin agonists. Serotonin is distributed widely in the brain, accounting for the many varied effects. There is cross-tolerance between LSD, mescaline, and other drugs of this class suggesting a common mechanism of action."},
+      {q:"What is the treatment for hallucinogen use?", a:"Treatment includes a calming environment, observation and monitoring until the person is sober, sometimes antianxiety drugs such as benzodiazepines, and sometimes mental health treatment."},
+      {q:"What are the proposed therapeutic uses of hallucinogens?", a:"LSD was used in treatment of alcoholism, to reduce suffering of terminally ill cancer patients, and in treatment of children with autism. Ibogaine has been identified for treatment of addiction to cocaine. THC is approved for severe nausea in cancer patients and to reduce eye pressure in glaucoma."},
+      {q:"What are the sources of hallucinogens?", a:"Natural sources include tryptamines (psilocybin mushrooms, DMT), phenethylamines (mescaline from peyote cactus), tropane alkaloids (scopolamine from Solanaceae), lysergic acid from ergot fungus, bufotenine from toad skin, and other plants (cannabis, salvia). Synthetic sources include MDMA, PCP, and THC."},
+      {q:"What is the significance of MAOIs in hallucinogenic activity?", a:"Reversible MAOIs (e.g., harmaline, harmine) block the catabolism of DMT in the gastrointestinal tract, enabling oral activity of DMT. Without MAOIs, DMT is normally inactive orally due to first-pass metabolism."},
+      {q:"What are the effects of belladonna (Atropa belladonna)?", a:"In large doses, belladonna acts upon the cerebrospinal system with symptoms including mydriasis (pupil dilation), blindness (amaurosis), visual illusions (phantasms), suffused eyes, ringing in the ears, numbness of the face, confusion of head, and delirium. Children have been poisoned by the berries."},
+      {q:"What are the medicinal uses of belladonna?", a:"Belladonna is used as a recreational drug, diuretic, sedative, antispasmodic, and mydriatic. Atropine is used in eye clinics before testing for glasses."},
+      {q:"What is the legal status of peyote and mescaline?", a:"Peyote and mescaline are Schedule I substances under the Controlled Substances Act."},
+    ]
+  }
+];
+
+/* ============================================================
+   ICONS
+   ============================================================ */
+const ICO = {
+  prev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
+  next:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+  flip:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
+  card:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="15" height="11" rx="2"/><path d="M7 3h11a2 2 0 0 1 2 2v11"/></svg>',
+  list:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l2 2 4-4"/><path d="M9 14l2 2 4-4"/><line x1="17" y1="7" x2="21" y2="7"/><line x1="17" y1="15" x2="21" y2="15"/></svg>',
+};
+
+/* ============================================================
+   STATE + PERSISTENCE
+   ============================================================ */
+const STORAGE_KEY = "pcg421_flashcards_v1";
+
+let storageAvailable = true;
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){ storageAvailable = false; }
+  return { name:null, progress:{} };
+}
+function saveState(){
+  if(!storageAvailable) return;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e){ storageAvailable = false; }
+}
+
+let state = loadState();
+let route = state.name ? {screen:'home'} : {screen:'gate'};
+let activeQuiz = null;
+let cardFlipLocal = false;
+
+function ensureProgress(sectionId){
+  const section = SECTIONS.find(s=>s.id===sectionId);
+  if(!state.progress[sectionId]) state.progress[sectionId] = {};
+  const p = state.progress[sectionId];
+  if(!p.short || !Array.isArray(p.short.revealed) || p.short.revealed.length !== section.short.length){
+    p.short = {idx:0, revealed:new Array(section.short.length).fill(false), status:'new'};
+  }
+  return p;
+}
+
+/* ============================================================
+   RENDER ENGINE
+   ============================================================ */
+const app = document.getElementById('app');
+
+function render(){
+  try{
+    app.innerHTML = '';
+    if(route.screen === 'gate') return renderGate();
+    renderTopbar();
+    if(route.screen === 'home') return renderHome();
+    if(route.screen === 'quiz') return renderQuiz();
+    if(route.screen === 'results') return renderResults();
+  }catch(err){
+    console.error('Render error:', err);
+    app.innerHTML = `<div class="wrap" style="padding-top:60px;text-align:center;">
+      <p style="color:var(--text-1);font-size:0.85rem;">Something went wrong loading this screen.</p>
+      <button class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="route={screen:'gate'};render();">Go back</button>
+    </div>`;
+  }
+}
+
+function renderTopbar(){
+  const bar = document.createElement('div');
+  bar.className = 'topbar wrap';
+  bar.innerHTML = `
+    <div class="brand">
+      <span class="brand-mono">PCG 421</span>
+      <span class="brand-word">Biocides<span class="dot">.</span></span>
+    </div>
+    <div class="user-chip"><span class="dot-ico"></span> <strong>${escapeHtml(state.name)}</strong></div>
+  `;
+  app.appendChild(bar);
+}
+
+function renderGate(){
+  const el = document.createElement('div');
+  el.className = 'gate';
+  el.innerHTML = `
+    <div class="gate-eyebrow">PCG 421 · Biocides of Natural Origin & Veterinary Pharmacognosy</div>
+    <h1>Master <em>biocides</em><br/>& <em>hallucinogens</em>.</h1>
+    <p class="lead">Natural pesticides · Molluscicides · Herbicides · Hallucinogens — FULLY COVERED.</p>
+    <form class="name-form" id="nameForm" autocomplete="off">
+      <input type="text" id="nameInput" placeholder="Enter your name to begin" required maxlength="40"/>
+      <button type="submit" class="btn btn-primary">Start studying →</button>
+    </form>
+    <p class="gate-hint">Your progress saves automatically on this device — close the tab any time.</p>
+  `;
+  app.appendChild(el);
+  const form = document.getElementById('nameForm');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const val = document.getElementById('nameInput').value.trim();
+    if(!val) return;
+    state.name = val;
+    saveState();
+    route = {screen:'home'};
+    render();
+  });
+  document.getElementById('nameInput').focus();
+}
+
+function renderHome(){
+  const wrap = document.createElement('div');
+  wrap.className = 'wrap';
+
+  let totalDone=0, totalItems=0;
+  SECTIONS.forEach(s=>{
+    const p = ensureProgress(s.id);
+    totalItems += s.short.length;
+    totalDone += p.short.revealed.filter(Boolean).length;
+  });
+  const pct = totalItems ? Math.round((totalDone/totalItems)*100) : 0;
+
+  wrap.innerHTML = `
+    <div class="home-head">
+      <div class="eyebrow">Welcome back, ${escapeHtml(state.name.split(' ')[0])}</div>
+      <h1>Choose a topic to study</h1>
+      <p>Each section contains short answer questions covering all lecture content.</p>
+      <div class="overall-bar"><div class="overall-bar-fill" style="width:${pct}%"></div></div>
+      <div class="overall-label">${pct}% OF ALL CARDS REVIEWED · ${totalDone}/${totalItems}</div>
+    </div>
+    <div class="topic-list" id="topicList"></div>
+  `;
+  app.appendChild(wrap);
+
+  const list = document.getElementById('topicList');
+  SECTIONS.forEach((s, si)=>{
+    const p = ensureProgress(s.id);
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.style.setProperty('--tcolor', s.color);
+    card.style.animationDelay = (si*0.06)+'s';
+    const done = p.short.revealed.filter(Boolean).length;
+    const total = s.short.length;
+    const badge = p.short.status==='done' ? `<span class="mode-badge badge-done">Done</span>`
+          : done>0 ? `<span class="mode-badge badge-progress">Resume</span>`
+          : `<span class="mode-badge badge-new">Start</span>`;
+    card.innerHTML = `
+      <div class="topic-top">
+        <div>
+          <div class="topic-num">SECTION ${s.num}</div>
+          <div class="topic-title">${s.title}</div>
+          <div class="topic-desc">${s.desc}</div>
+        </div>
+      </div>
+      <div class="mode-row">
+        <button class="mode-btn" data-section="${s.id}">
+          <span class="mtop"><span class="mlabel">${ICO.card} Theory Questions</span>${badge}</span>
+          <span class="mprog">${done}/${total} reviewed</span>
+        </button>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  list.querySelectorAll('.mode-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      startOrResume(btn.dataset.section);
+    });
+  });
+}
+
+function startOrResume(sectionId){
+  const p = ensureProgress(sectionId);
+  const section = SECTIONS.find(s=>s.id===sectionId);
+  const m = p.short;
+  if(m.status === 'done'){
+    m.idx = 0; m.status = 'new';
+    m.revealed = new Array(section.short.length).fill(false);
+    saveState();
+  }
+  activeQuiz = {sectionId, idx:m.idx||0};
+  route = {screen:'quiz'};
+  render();
+}
+
+function renderQuiz(){
+  const section = SECTIONS.find(s=>s.id===activeQuiz.sectionId);
+  const items = section.short;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'wrap';
+  wrap.style.setProperty('--accent', section.color);
+
+  wrap.innerHTML = `
+    <div class="back-row"><button class="btn btn-ghost btn-sm" id="backHome">← All topics</button></div>
+    <div class="quiz-topbar">
+      <div class="quiz-meta">${section.title} · Theory Questions</div>
+      <div class="quiz-counter mono" id="cardCounter"></div>
+    </div>
+    <div class="dot-row" id="dotRow"></div>
+    <div class="qcard-outer"><div class="qcard" id="qcard"></div></div>
+    <div class="quiz-nav">
+      <button class="nav-btn nav-prev" id="prevBtn">${ICO.prev}<span class="nb-label">Prev</span></button>
+      <button class="nav-btn nav-next" id="nextBtn"><span class="nb-label" id="nextLabel">Next</span>${ICO.next}</button>
+    </div>
+  `;
+  app.appendChild(wrap);
+
+  document.getElementById('backHome').addEventListener('click', ()=>{ route={screen:'home'}; render(); });
+  document.getElementById('prevBtn').addEventListener('click', goPrev);
+  document.getElementById('nextBtn').addEventListener('click', goNext);
+
+  renderCardContent(activeQuiz.idx, 'none');
+}
+
+function renderCardContent(idx, direction){
+  const section = SECTIONS.find(s=>s.id===activeQuiz.sectionId);
+  const items = section.short;
+  const item = items[idx];
+  const qcard = document.getElementById('qcard');
+
+  const build = ()=>{
+    qcard.innerHTML = shortCardHtml(item);
+    attachShortHandlers(section, idx);
+    updateCounter(idx, items.length);
+    updateDots(idx);
+    updateNavState(section, idx, items.length);
+  };
+
+  if(direction === 'none'){
+    build();
+    return;
+  }
+
+  const exitClass = direction === 'next' ? 'card-exit-left' : 'card-exit-right';
+  const enterClass = direction === 'next' ? 'card-enter-right' : 'card-enter-left';
+  qcard.classList.add(exitClass);
+  setTimeout(()=>{
+    qcard.classList.remove(exitClass);
+    qcard.classList.add(enterClass);
+    build();
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=>{
+        qcard.classList.remove(enterClass);
+      });
+    });
+  }, 190);
+}
+
+function shortCardHtml(item){
+  return `
+    <div class="qkicker">Theory Question</div>
+    <div class="flip-scene" id="flipScene">
+      <div class="flip-card" id="flipCard">
+        <div class="flip-face front">
+          <div class="qtext">${escapeHtml(item.q)}</div>
+          <div class="flip-hint">${ICO.flip}</div>
+        </div>
+        <div class="flip-face back">
+          <div class="flip-answer-text">${escapeHtml(item.a)}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function attachShortHandlers(section, idx){
+  cardFlipLocal = false;
+  const scene = document.getElementById('flipScene');
+  const cardEl = document.getElementById('flipCard');
+  scene.addEventListener('click', ()=>{
+    cardFlipLocal = !cardFlipLocal;
+    cardEl.classList.toggle('flipped', cardFlipLocal);
+    if(cardFlipLocal){
+      const p = ensureProgress(section.id).short;
+      if(!p.revealed[idx]){
+        p.revealed[idx] = true;
+        if(p.status === 'new') p.status = 'progress';
+        saveState();
+        updateDots(idx);
+      }
+    }
+  });
+}
+
+function updateCounter(idx, total){
+  const el = document.getElementById('cardCounter');
+  if(el) el.textContent = `${idx+1} / ${total}`;
+}
+
+function buildDotsHtml(section, mode, idx){
+  const items = section[mode];
+  const p = ensureProgress(section.id)[mode];
+  return items.map((_,i)=>{
+    const filled = p.revealed[i];
+    let cls = 'pip' + (filled?' filled':'') + (i===idx?' current':'');
+    return `<span class="${cls}"></span>`;
+  }).join('');
+}
+function updateDots(idx){
+  const section = SECTIONS.find(s=>s.id===activeQuiz.sectionId);
+  const el = document.getElementById('dotRow');
+  if(el) el.innerHTML = buildDotsHtml(section, 'short', idx);
+}
+
+function updateNavState(section, idx, total){
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const nextLabel = document.getElementById('nextLabel');
+  if(!prevBtn || !nextBtn) return;
+  prevBtn.disabled = idx === 0;
+  const isLast = idx === total-1;
+  nextBtn.disabled = false;
+  nextLabel.textContent = isLast ? 'Finish' : 'Next';
+}
+
+function goNext(){
+  const section = SECTIONS.find(s=>s.id===activeQuiz.sectionId);
+  const items = section.short;
+  const idx = activeQuiz.idx;
+  const isLast = idx === items.length-1;
+  const p = ensureProgress(section.id).short;
+
+  if(isLast){
+    p.status = 'done';
+    saveState();
+    route = {screen:'results'};
+    render();
+    return;
+  }
+  activeQuiz.idx += 1;
+  p.idx = activeQuiz.idx;
+  if(p.status === 'new') p.status = 'progress';
+  saveState();
+  renderCardContent(activeQuiz.idx, 'next');
+}
+
+function goPrev(){
+  if(activeQuiz.idx === 0) return;
+  activeQuiz.idx -= 1;
+  const section = SECTIONS.find(s=>s.id===activeQuiz.sectionId);
+  const p = ensureProgress(section.id).short;
+  p.idx = activeQuiz.idx;
+  saveState();
+  renderCardContent(activeQuiz.idx, 'prev');
+}
+
+document.addEventListener('keydown', (e)=>{
+  if(!route || route.screen !== 'quiz') return;
+  if(e.key === 'ArrowRight'){
+    const nb = document.getElementById('nextBtn');
+    if(nb && !nb.disabled) goNext();
+  } else if(e.key === 'ArrowLeft'){
+    const pb = document.getElementById('prevBtn');
+    if(pb && !pb.disabled) goPrev();
+  } else if((e.key === ' ' || e.key === 'Enter') && activeQuiz){
+    const scene = document.getElementById('flipScene');
+    if(scene){ e.preventDefault(); scene.click(); }
+  }
+});
+
+function renderResults(){
+  const section = SECTIONS.find(s=>s.id===activeQuiz.sectionId);
+  const items = section.short;
+  const p = ensureProgress(section.id).short;
+
+  const reviewed = p.revealed.filter(Boolean).length;
+  const pct = Math.round((reviewed/items.length)*100);
+  const sub = `${reviewed} of ${items.length} cards reviewed`;
+  const verdict = pct>=80 ? 'Excellent work' : pct>=50 ? 'Good progress' : 'Keep practicing';
+
+  const wrap = document.createElement('div');
+  wrap.className = 'wrap';
+  wrap.innerHTML = `
+    <div class="results-card">
+      <div class="results-eyebrow">${section.title} · Theory Questions complete</div>
+      <div class="score-ring-wrap" id="scoreRing">
+        <div class="score-ring-inner">
+          <div class="score-pct" id="scorePct">0%</div>
+          <div class="score-pct-label">Reviewed</div>
+        </div>
+      </div>
+      <div class="results-verdict">${verdict}</div>
+      <div class="results-sub">${sub}</div>
+      <div class="results-actions">
+        <button class="btn btn-primary btn-sm" id="retryBtn">Study again</button>
+        <button class="btn btn-ghost btn-sm" id="homeBtn">Back to all topics</button>
+      </div>
+    </div>
+  `;
+  app.appendChild(wrap);
+
+  animateScoreRing(document.getElementById('scoreRing'), document.getElementById('scorePct'), pct);
+
+  document.getElementById('retryBtn').addEventListener('click', ()=>{
+    startOrResume(activeQuiz.sectionId);
+  });
+  document.getElementById('homeBtn').addEventListener('click', ()=>{
+    route = {screen:'home'};
+    render();
+  });
+}
+
+function animateScoreRing(ringEl, textEl, pctFinal){
+  if(!ringEl || !textEl) return;
+  const dur = 900;
+  let start = null;
+  function step(ts){
+    if(!start) start = ts;
+    const t = Math.min((ts-start)/dur, 1);
+    const eased = 1 - Math.pow(1-t, 3);
+    const val = Math.round(eased*pctFinal);
+    ringEl.style.background = `conic-gradient(var(--gold-dim) ${val}%, rgba(11,18,32,0.08) 0)`;
+    textEl.textContent = val + '%';
+    if(t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+render();
+</script>
+</body>
+</html>
